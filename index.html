@@ -3,568 +3,542 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thanh Xuân 12A3</title>
+  <title>Thanh Xuân 12A3 | Dấu Ấn Một Thời</title>
   <style>
-    :root {
-      --bg1: #0f172a;
-      --bg2: #1e1b4b;
-      --bg3: #3b0764;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --gold: #facc15;
-      --pink: #f9a8d4;
-      --blue: #93c5fd;
-      --glass: rgba(255,255,255,0.1);
-      --border: rgba(255,255,255,0.18);
-      --shadow: 0 18px 50px rgba(0,0,0,0.35);
+    :root{
+      --bg:#060816;
+      --bg2:#101935;
+      --primary:#ffd166;
+      --pink:#ff7eb6;
+      --blue:#7dd3fc;
+      --violet:#c4b5fd;
+      --white:#f8fafc;
+      --muted:#d6def7;
+      --glass:rgba(255,255,255,.08);
+      --border:rgba(255,255,255,.14);
+      --shadow:0 20px 60px rgba(0,0,0,.35);
     }
 
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      color: var(--text);
+      color:var(--white);
       background:
-        radial-gradient(circle at 20% 20%, rgba(236,72,153,0.22), transparent 28%),
-        radial-gradient(circle at 80% 0%, rgba(59,130,246,0.22), transparent 28%),
-        radial-gradient(circle at 50% 80%, rgba(250,204,21,0.12), transparent 26%),
-        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
-      overflow-x: hidden;
-      min-height: 100vh;
+        radial-gradient(circle at 10% 20%, rgba(255,126,182,.18), transparent 24%),
+        radial-gradient(circle at 90% 12%, rgba(125,211,252,.18), transparent 26%),
+        radial-gradient(circle at 50% 80%, rgba(196,181,253,.12), transparent 28%),
+        linear-gradient(135deg, #050816 0%, #0d132c 45%, #1b1140 100%);
+      overflow-x:hidden;
     }
 
-    .stars, .hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
+    .sky,.petals,.sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .star,.petal,.spark{position:absolute;display:block}
+    .star{
+      width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;
+      animation: twinkle linear infinite;
+      opacity:.7;
+    }
+    .spark{
+      width:4px;height:4px;border-radius:50%;background:rgba(255,209,102,.9);box-shadow:0 0 14px rgba(255,209,102,.9);
+      animation: rise linear infinite;
+    }
+    .petal{
+      color:rgba(255,182,193,.8);
+      font-size:14px;
+      animation: fall linear infinite;
     }
 
-    .star, .heart {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.85;
-      animation: floatUp linear infinite;
+    @keyframes twinkle{
+      0%{transform:translateY(0) scale(.5);opacity:0}
+      15%{opacity:.9}
+      50%{transform:translateY(-40vh) scale(1.4)}
+      100%{transform:translateY(-100vh) scale(.8);opacity:0}
+    }
+    @keyframes rise{
+      0%{transform:translateY(20px) scale(.4);opacity:0}
+      20%{opacity:1}
+      100%{transform:translateY(-110vh) translateX(60px) scale(1.4);opacity:0}
+    }
+    @keyframes fall{
+      0%{transform:translateY(-10vh) translateX(0) rotate(0deg);opacity:0}
+      10%{opacity:1}
+      100%{transform:translateY(110vh) translateX(60px) rotate(280deg);opacity:0}
+    }
+    @keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(255,209,102,0)}50%{box-shadow:0 0 32px rgba(255,209,102,.25)}}
+
+    .container{width:min(1220px,92%);margin:auto;position:relative;z-index:2}
+    .glass{
+      background:linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.05));
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border-radius:28px;
     }
 
-    .star {
-      width: 3px;
-      height: 3px;
-      background: rgba(255,255,255,0.85);
-      box-shadow: 0 0 12px rgba(255,255,255,0.9);
+    .hero{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:40px 0 24px;
+      position:relative;
+    }
+    .hero-card{
+      text-align:center;
+      padding:42px 28px;
+      animation:fadeUp 1.2s ease both;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:-30% auto auto -10%;
+      width:260px;height:260px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.16), transparent 70%);
+      pointer-events:none;
+    }
+    .mini-badge{
+      display:inline-block;
+      padding:8px 16px;
+      border-radius:999px;
+      background:rgba(255,209,102,.14);
+      border:1px solid rgba(255,209,102,.35);
+      color:#ffe6a6;
+      font-weight:800;
+      letter-spacing:.6px;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0;
+      line-height:1.04;
+      font-size:clamp(2.7rem,6vw,5.6rem);
+      text-shadow:0 0 24px rgba(255,255,255,.12);
+    }
+    .gradient{
+      background:linear-gradient(90deg,var(--primary),var(--pink),var(--blue),var(--violet));
+      background-size:200% 200%;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:pulse 8s ease infinite;
+    }
+    @keyframes pulse{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    .hero-text{
+      max-width:920px;
+      margin:22px auto 0;
+      color:var(--muted);
+      line-height:1.9;
+      font-size:clamp(1rem,2vw,1.15rem);
+    }
+    .meta-row,.nav-row,.stat-grid,.timeline,.wish-grid,.role-grid,.members-grid,.memory-grid,.page-grid{display:grid;gap:18px}
+    .meta-row{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:28px}
+    .meta-pill{
+      padding:16px 18px;
+      border-radius:22px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:700;
+    }
+    .hero-actions{
+      display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:28px
+    }
+    .btn{
+      text-decoration:none;
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:800;
+      transition:.3s ease;
+      border:1px solid rgba(255,255,255,.16);
+    }
+    .btn.primary{background:linear-gradient(90deg,#ff7eb6,#7dd3fc);color:#fff;animation:pulseGlow 3s infinite}
+    .btn.secondary{background:rgba(255,255,255,.06);color:#fff}
+    .btn:hover{transform:translateY(-4px) scale(1.02)}
+
+    .floating-nav{
+      position:sticky;top:12px;z-index:5;margin:0 auto 24px;width:min(1120px,92%);
+    }
+    .nav-wrap{
+      padding:12px;
+      border-radius:24px;
+      background:rgba(5,8,22,.55);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(16px);
+    }
+    .nav-row{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+    .nav-row a{
+      text-decoration:none;color:#fff;text-align:center;padding:12px 10px;border-radius:16px;
+      background:rgba(255,255,255,.06);font-weight:700;transition:.25s ease
+    }
+    .nav-row a:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
+
+    section{padding:24px 0 68px}
+    .section-title{text-align:center;font-size:clamp(1.9rem,4vw,3rem);margin:0 0 10px}
+    .section-desc{max-width:900px;margin:0 auto 30px;text-align:center;color:var(--muted);line-height:1.9}
+    .panel{padding:28px}
+
+    .page-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .page-card,.role-card,.member-card,.memory-card,.wish-card,.timeline-card,.stat-card{
+      position:relative;
+      padding:24px;
+      border-radius:24px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      transition:.35s ease;
+    }
+    .page-card::before,.role-card::before,.member-card::before,.memory-card::before,.wish-card::before,.timeline-card::before,.stat-card::before{
+      content:"";
+      position:absolute;
+      inset:-40% auto auto -10%;
+      width:140px;height:140px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.17), transparent 72%);
+      pointer-events:none;
+    }
+    .page-card:hover,.role-card:hover,.member-card:hover,.memory-card:hover,.wish-card:hover,.timeline-card:hover,.stat-card:hover{
+      transform:translateY(-8px);
+      background:rgba(255,255,255,.11)
+    }
+    .page-card h3,.role-card h3,.wish-card h3,.memory-card h3,.timeline-card h3{margin:0 0 10px;font-size:1.2rem}
+    .page-card p,.role-note,.member-wish,.memory-card p,.wish-card p,.timeline-card p{line-height:1.85;color:#eaf0ff}
+
+    .stat-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+    .stat-num{font-size:2rem;font-weight:900;color:var(--primary);margin-bottom:8px}
+    .stat-label{font-weight:700;margin-bottom:8px}
+    .stat-text{line-height:1.75;color:var(--muted)}
+
+    .timeline{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .timeline-year{
+      display:inline-block;padding:7px 12px;border-radius:999px;background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.32);
+      color:#c8f0ff;font-weight:800;margin-bottom:12px
     }
 
-    .heart {
-      font-size: 14px;
-      color: rgba(255,192,203,0.75);
-      animation-name: drift;
+    .role-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .role-title{color:#ffe6a6;font-size:.95rem;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+    .role-name,.member-name{font-size:1.15rem;font-weight:800;margin-bottom:10px}
+
+    .memory-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .memory-tag,.member-major{
+      display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.07);color:#ffe6a6;font-size:.9rem;margin-bottom:14px
     }
 
-    @keyframes floatUp {
-      from { transform: translateY(0) scale(0.7); opacity: 0; }
-      15% { opacity: 1; }
-      to { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    .wish-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .wish-card h3{color:#fff0b8}
+
+    .members-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+    .letter{
+      padding:30px;
+      line-height:2;
+      font-size:1.03rem;
+      color:#eef2ff;
+    }
+    .letter p{margin:0 0 18px}
+
+    .footer{
+      text-align:center;
+      padding:20px 0 70px;
+      color:#dbe7ff;
+      line-height:1.9
     }
 
-    @keyframes drift {
-      from { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 1; }
-      to { transform: translateY(-110vh) translateX(50px) rotate(20deg); opacity: 0; }
+    .music-btn{
+      position:fixed;right:18px;bottom:18px;z-index:12;border:none;cursor:pointer;
+      padding:14px 18px;border-radius:999px;color:#fff;font-weight:900;
+      background:linear-gradient(90deg,#ff7eb6,#8b5cf6,#7dd3fc);
+      box-shadow:0 16px 32px rgba(0,0,0,.28)
     }
 
-    .container {
-      width: min(1200px, 92%);
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
+    .reveal{opacity:0;transform:translateY(30px);transition:.9s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
 
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      position: relative;
-      padding: 48px 0 32px;
-    }
-
-    .hero-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
-      border: 1px solid var(--border);
-      backdrop-filter: blur(18px);
-      border-radius: 30px;
-      box-shadow: var(--shadow);
-      padding: 42px 28px;
-      max-width: 960px;
-      animation: fadeUp 1.2s ease both;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(250,204,21,0.14);
-      border: 1px solid rgba(250,204,21,0.35);
-      color: #fde68a;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(2.6rem, 6vw, 5rem);
-      line-height: 1.05;
-      margin: 0;
-      text-shadow: 0 0 24px rgba(255,255,255,0.18);
-    }
-
-    .glow {
-      background: linear-gradient(90deg, #fde68a, #f9a8d4, #93c5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .sub {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      line-height: 1.9;
-      color: var(--muted);
-      max-width: 860px;
-      margin: 22px auto 26px;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .meta-pill {
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 28px;
-    }
-
-    .btn {
-      padding: 13px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: 0.3s ease;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, #f472b6, #60a5fa);
-      color: white;
-      box-shadow: 0 12px 30px rgba(96,165,250,0.25);
-    }
-
-    .btn-secondary {
-      color: white;
-      border-color: rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.06);
-    }
-
-    .btn:hover { transform: translateY(-3px) scale(1.02); }
-
-    section {
-      padding: 30px 0 80px;
-    }
-
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
-    .section-desc {
-      text-align: center;
-      max-width: 850px;
-      margin: 0 auto 32px;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .glass {
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 24px;
-      backdrop-filter: blur(16px);
-      box-shadow: var(--shadow);
-    }
-
-    .about {
-      padding: 28px;
-      line-height: 1.9;
-      color: #e5eefc;
-    }
-
-    .role-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-top: 26px;
-    }
-
-    .role-card, .member-card {
-      padding: 22px;
-      border-radius: 22px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      transition: 0.35s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .role-card::before, .member-card::before {
-      content: "";
-      position: absolute;
-      inset: -40% auto auto -10%;
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
-      pointer-events: none;
-    }
-
-    .role-card:hover, .member-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.28);
-      background: rgba(255,255,255,0.12);
-    }
-
-    .role-title {
-      font-size: 1rem;
-      color: #fde68a;
-      margin-bottom: 8px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .role-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .role-note {
-      color: #dbeafe;
-      line-height: 1.7;
-      font-size: 0.97rem;
-    }
-
-    .members-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 28px;
-    }
-
-    .member-name {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .member-major {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      color: #fde68a;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .member-wish {
-      line-height: 1.8;
-      color: #eef2ff;
-      font-size: 0.98rem;
-    }
-
-    .footer-note {
-      text-align: center;
-      padding: 30px 20px 60px;
-      color: #dbeafe;
-      font-size: 1rem;
-      line-height: 1.9;
-    }
-
-    .music-btn {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 10;
-      border: none;
-      border-radius: 999px;
-      padding: 14px 18px;
-      cursor: pointer;
-      font-weight: 800;
-      color: white;
-      background: linear-gradient(90deg, #f472b6, #818cf8);
-      box-shadow: 0 16px 32px rgba(0,0,0,0.28);
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: 0.8s ease;
-    }
-
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 640px) {
-      .hero-card { padding: 30px 18px; }
-      .about { padding: 22px 18px; }
-      .role-card, .member-card { padding: 18px; }
+    @media (max-width:700px){
+      .hero-card,.panel,.letter{padding:22px 18px}
+      .floating-nav{top:8px}
+      .nav-row{grid-template-columns:repeat(2,1fr)}
     }
   </style>
 </head>
 <body>
-  <div class="stars" id="stars"></div>
-  <div class="hearts" id="hearts"></div>
+  <div class="sky" id="sky"></div>
+  <div class="sparkles" id="sparkles"></div>
+  <div class="petals" id="petals"></div>
 
   <div class="container">
     <section class="hero">
       <div class="hero-card glass">
-        <div class="badge">MỘT THỜI ÁO TRẮNG • MỘT ĐỜI THƯƠNG NHỚ</div>
-        <h1>Thanh xuân của <span class="glow">12A3</span></h1>
-        <p class="sub">
-          Có những năm tháng trôi qua rồi sẽ chẳng thể quay lại, nhưng tiếng cười của lớp mình,
-          ánh mắt của tuổi mười tám, những lần cùng nhau đi qua áp lực, ước mơ và những ngã rẽ của cuộc đời
-          sẽ mãi là phần trong trẻo nhất của thanh xuân. 12A3 không chỉ là một lớp học, mà là một miền ký ức đẹp,
-          nơi mỗi người đã từng là một phần rất quan trọng trong tuổi trẻ của nhau.
-        </p>
-        <div class="hero-meta">
-          <div class="meta-pill">Cô chủ nhiệm: Võ Thị Thanh Truyền</div>
-          <div class="meta-pill">Lớp trưởng: Huỳnh Thanh Trúc</div>
-          <div class="meta-pill">Bí thư: Lê Thị Tuyết Ngân</div>
+        <div class="mini-badge">THANH XUÂN 12A3 • KHÔNG CHỈ LÀ KỶ NIỆM, MÀ LÀ CẢ MỘT BẦU TRỜI THƯƠNG NHỚ</div>
+        <h1>Trang web <span class="gradient">thanh xuân 12A3</span><br>ghi dấu từng hành trình</h1>
+        <div class="hero-text">
+          Có những lớp học đi qua đời người như một cơn gió nhẹ. Nhưng cũng có những lớp học ở lại mãi như một khoảng trời rực sáng trong tim. 12A3 là một khoảng trời như thế — nơi từng tiếng cười, từng áp lực mùa thi, từng lần nhìn nhau động viên, từng buổi học bình thường nhất cũng trở thành những điều sau này nhớ lại sẽ thấy thương vô cùng. Trang web này được tạo ra để giữ lại vẻ đẹp ấy: vẻ đẹp của một tập thể đã từng đi cùng nhau qua những năm tháng không thể lặp lại.
         </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="#members">Xem hành trình của cả lớp</a>
-          <a class="btn btn-secondary" href="#roles">Những người giữ lửa lớp mình</a>
+        <div class="meta-row">
+          <div class="meta-pill">🌷 Cô chủ nhiệm: Võ Thị Thanh Truyền</div>
+          <div class="meta-pill">⭐ Lớp trưởng: Huỳnh Thanh Trúc</div>
+          <div class="meta-pill">📚 Lớp phó học tập: Trần Như Ngọc</div>
+          <div class="meta-pill">🎉 Bí thư: Lê Thị Tuyết Ngân</div>
         </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#hanh-trinh">Xem hành trình lớp</a>
+          <a class="btn secondary" href="#thanh-vien">Đọc lời chúc từng bạn</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="floating-nav">
+    <div class="nav-wrap">
+      <div class="nav-row">
+        <a href="#y-nghia">Ý nghĩa</a>
+        <a href="#hanh-trinh">Hành trình</a>
+        <a href="#giu-lua">Giữ lửa</a>
+        <a href="#ky-uc">Ký ức</a>
+        <a href="#uoc-mo">Ước mơ</a>
+        <a href="#thanh-vien">Thành viên</a>
+        <a href="#thu-gui">Thư gửi cô & lớp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section id="y-nghia" class="reveal">
+      <h2 class="section-title">Không chỉ là một trang web, mà là một cuốn lưu bút sống</h2>
+      <p class="section-desc">Mỗi phần của trang web là một “trang” ý nghĩa, để khi mở ra, ai cũng thấy một phần thanh xuân của mình trong đó.</p>
+      <div class="page-grid">
+        <div class="page-card"><h3>🌼 Trang mở đầu</h3><p>Nơi gọi tên 12A3 bằng tất cả sự tự hào, để mỗi người chỉ cần bước vào là lập tức cảm nhận được hơi ấm của lớp học năm nào.</p></div>
+        <div class="page-card"><h3>📖 Trang hành trình</h3><p>Nơi ghi lại câu chuyện chung của cả lớp: từ những ngày còn vụng về, đến lúc trưởng thành và rẽ sang những con đường riêng.</p></div>
+        <div class="page-card"><h3>💛 Trang người giữ lửa</h3><p>Nơi tri ân cô chủ nhiệm, lớp trưởng, lớp phó, bí thư và các tổ trưởng — những người đã lặng lẽ làm cho tập thể này thêm gắn kết.</p></div>
+        <div class="page-card"><h3>✨ Trang ký ức</h3><p>Nơi gom lại những điều tưởng chừng nhỏ bé: bảng đen, tiếng cười, mùa thi, đồng phục, lời nhắc nhở, và những cái nhìn không cần nói cũng hiểu nhau.</p></div>
+        <div class="page-card"><h3>🌈 Trang ước mơ</h3><p>Nơi chúc phúc cho từng người bạn, từng ngành học, từng chặng đường; để ai cũng thấy mình được nhớ đến và được yêu thương thật nhiều.</p></div>
+        <div class="page-card"><h3>💌 Trang thư cuối</h3><p>Nơi khép lại bằng một lời cảm ơn dịu dàng dành cho cô giáo và cả lớp — như một cái ôm thật lâu với những năm tháng không thể quay về.</p></div>
+      </div>
+    </section>
+
+    <section id="hanh-trinh" class="reveal">
+      <h2 class="section-title">Hành trình của một tập thể đã lớn lên cùng nhau</h2>
+      <p class="section-desc">Mỗi giai đoạn đều mang một vẻ đẹp riêng. Không phải vì nó hoàn hảo, mà vì chúng ta đã đi qua nó cùng nhau.</p>
+      <div class="timeline">
+        <div class="timeline-card"><div class="timeline-year">Khởi đầu</div><h3>Những ngày còn bỡ ngỡ</h3><p>Từ những gương mặt chưa thật thân quen, 12A3 dần học cách gọi nhau bằng sự gần gũi. Những chiếc bàn học, những giờ điểm danh, những lần ngại ngùng đầu tiên rồi cũng hóa thành nền cho một tình bạn đẹp bắt đầu nảy nở.</p></div>
+        <div class="timeline-card"><div class="timeline-year">Gắn kết</div><h3>Những ngày tiếng cười nhiều hơn</h3><p>Lớp học dần trở thành một gia đình nhỏ: có người hoạt náo, có người trầm lặng, có người luôn trách nhiệm, có người luôn khiến mọi người vui. Mỗi cá tính đều góp vào một bức tranh tập thể đầy màu sắc.</p></div>
+        <div class="timeline-card"><div class="timeline-year">Nỗ lực</div><h3>Những tháng ngày áp lực mùa thi</h3><p>Có mệt mỏi, có lo lắng, có những hôm tưởng chừng muốn bỏ cuộc. Nhưng cũng chính trong những ngày ấy, chúng ta hiểu hơn giá trị của sự động viên, của việc có nhau để cùng bước tiếp.</p></div>
+        <div class="timeline-card"><div class="timeline-year">Trưởng thành</div><h3>Ngày mỗi người bước về một phía</h3><p>Rồi tuổi học trò khép lại. Có người vào đại học, có người tiếp tục tìm đường cho ước mơ còn dang dở. Nhưng dẫu đi đâu, tất cả đều mang theo trong tim một phần rất đẹp mang tên 12A3.</p></div>
       </div>
     </section>
 
     <section class="reveal">
-      <h2 class="section-title">Gửi đến cô và mái nhà 12A3</h2>
-      <p class="section-desc">Một trang web nhỏ, nhưng chứa đựng thật nhiều thương mến dành cho cô chủ nhiệm và những người bạn đã cùng nhau viết nên tuổi trẻ.</p>
-      <div class="about glass">
-        <p>
-          Cô <strong>Võ Thị Thanh Truyền</strong> không chỉ là giáo viên chủ nhiệm, mà còn là người đã lặng lẽ dìu dắt,
-          chở che và tin tưởng lớp 12A3 trong những năm tháng quan trọng nhất. Cảm ơn cô vì những lời nhắc nhở rất nghiêm,
-          những lần âm thầm lo lắng, những khi động viên lúc chúng em áp lực, và cả những bài học về cách sống tử tế.
-        </p>
-        <p>
-          Hôm nay, mỗi người đã có một hướng đi riêng: có bạn đang học đại học, có bạn vẫn đang tiếp tục chinh phục ước mơ còn dang dở,
-          nhưng dù đi đâu, chúng ta vẫn từng là 12A3 — một tập thể biết yêu thương, nâng đỡ và tự hào về nhau.
-          Mong rằng sau này nhìn lại, ai trong chúng ta cũng mỉm cười và thấy rằng: mình đã từng có một thanh xuân thật đẹp.
-        </p>
+      <h2 class="section-title">12A3 trong những con số biết kể chuyện</h2>
+      <p class="section-desc">Đằng sau các con số không phải chỉ là thống kê, mà là từng gương mặt, từng nỗ lực, từng giấc mơ đang đi tiếp.</p>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-num">32</div><div class="stat-label">Thành viên</div><div class="stat-text">32 mảnh ghép tạo nên một tập thể không ai giống ai, nhưng đã từng thuộc về nhau trong những năm tháng đẹp nhất.</div></div>
+        <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Tổ học tập</div><div class="stat-text">4 nhóm nhỏ, 4 nhịp kết nối riêng, nhưng tất cả cùng hòa vào một nhịp chung mang tên 12A3.</div></div>
+        <div class="stat-card"><div class="stat-num">1</div><div class="stat-label">Cô chủ nhiệm</div><div class="stat-text">Một người cô, nhưng là cả một vùng yêu thương, kỷ luật và sự âm thầm nâng đỡ mà lớp mình sẽ nhớ rất lâu.</div></div>
+        <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Ký ức</div><div class="stat-text">Những điều đã qua thì hữu hạn, nhưng dư âm của thanh xuân lại ở mãi, cứ nhắc là lòng chợt mềm đi.</div></div>
       </div>
     </section>
 
-    <section id="roles" class="reveal">
-      <h2 class="section-title">Những người giữ nhịp trái tim 12A3</h2>
-      <p class="section-desc">Mỗi vị trí đều là một mảnh ghép quan trọng, để lớp mình không chỉ là một danh sách sĩ số, mà là một đại gia đình thật sự.</p>
+    <section id="giu-lua" class="reveal">
+      <h2 class="section-title">Những người giữ lửa cho tập thể</h2>
+      <p class="section-desc">Có những người không cần đứng ở vị trí quá nổi bật, nhưng chỉ cần họ có mặt, lớp học đã thấy yên tâm hơn rất nhiều.</p>
       <div class="role-grid" id="roleGrid"></div>
     </section>
 
-    <section id="members" class="reveal">
-      <h2 class="section-title">Những ước mơ đang nở rộ</h2>
-      <p class="section-desc">Mỗi thành viên là một câu chuyện riêng, một con đường riêng, nhưng đều xứng đáng được chúc phúc bằng tất cả yêu thương của tuổi học trò.</p>
+    <section id="ky-uc" class="reveal">
+      <h2 class="section-title">Những ký ức rất nhỏ, nhưng nhớ cả một đời</h2>
+      <p class="section-desc">Có những điều sau này tưởng chừng chẳng còn quan trọng, nhưng lại là thứ khiến ta bất giác mỉm cười khi nghĩ đến.</p>
+      <div class="memory-grid" id="memoryGrid"></div>
+    </section>
+
+    <section id="uoc-mo" class="reveal">
+      <h2 class="section-title">Lời chúc cho những giấc mơ đang nở rộ</h2>
+      <p class="section-desc">Không ai có cùng một con đường. Nhưng ai cũng xứng đáng được chúc phúc bằng tất cả sự chân thành của tuổi học trò.</p>
+      <div class="wish-grid" id="wishGrid"></div>
+    </section>
+
+    <section id="thanh-vien" class="reveal">
+      <h2 class="section-title">Từng thành viên, từng dấu ấn, từng lời thương mến</h2>
+      <p class="section-desc">Mỗi tấm thẻ là một lời nhắn gửi riêng. Sau này dù đọc lại vào lúc nào, mong rằng ai cũng thấy mình từng được lớp nhớ thương thật nhiều.</p>
       <div class="members-grid" id="membersGrid"></div>
     </section>
 
-    <div class="footer-note reveal">
-      Dù sau này mỗi người một thành phố, một công việc, một nhịp sống khác nhau,<br>
-      mong rằng khi nhắc đến <strong>12A3</strong>, trong tim chúng ta vẫn luôn sáng lên một vùng ký ức dịu dàng:<br>
-      nơi có cô, có bạn bè, có bảng đen, có tiếng cười, có cả những giấc mơ đã bắt đầu từ tuổi mười tám.
+    <section id="thu-gui" class="reveal">
+      <h2 class="section-title">Thư gửi cô và mái nhà 12A3</h2>
+      <div class="glass letter">
+        <p>Kính gửi cô <strong>Võ Thị Thanh Truyền</strong> và tập thể lớp <strong>12A3</strong>,</p>
+        <p>Nếu có một điều đẹp nhất mà tuổi học trò để lại, thì với chúng em, đó chính là được trở thành một phần của 12A3. Ở đó có cô — người đã nghiêm khắc để chúng em biết trưởng thành, dịu dàng để chúng em biết được yêu thương. Ở đó có bạn bè — những người từng cùng nhau cười, cùng nhau lo, cùng nhau mơ ước và cùng nhau đi qua những tháng ngày chẳng thể nào quay lại.</p>
+        <p>Hôm nay, khi mỗi người đã dần bước sang một chặng đường mới, có người đang học đại học, có người vẫn tiếp tục chinh phục ước mơ còn dang dở, chúng em càng hiểu rằng điều quý giá nhất không chỉ là thành tích hay điểm số, mà là việc đã từng có một tập thể để nhớ, một mái lớp để thương, một thanh xuân để tự hào.</p>
+        <p>Mong cô luôn mạnh khỏe, bình an và hạnh phúc. Mong tất cả thành viên 12A3 dù đi xa đến đâu vẫn giữ cho mình một góc thật đẹp dành cho lớp cũ. Và mong rằng, nhiều năm sau nữa, chỉ cần nhắc đến hai chữ “12A3”, trái tim của mỗi người vẫn sẽ dịu lại bởi một miền ký ức vừa trong veo, vừa rực rỡ.</p>
+        <p><strong>Thanh xuân của 12A3 đã qua, nhưng vẻ đẹp của nó sẽ còn ở mãi.</strong></p>
+      </div>
+    </section>
+
+    <div class="footer reveal">
+      Dù mai này không còn ngồi chung một lớp học,<br>
+      không còn nghe tiếng trống trường cùng một buổi sáng,<br>
+      nhưng 12A3 vẫn sẽ là một cái tên chỉ cần nhắc đến là thấy thương.<br><br>
+      <strong>Một thời áo trắng. Một đời nhớ mãi.</strong>
     </div>
   </div>
 
-  <button class="music-btn" id="musicBtn">✨ Chạm để thêm cảm xúc</button>
+  <button class="music-btn" id="musicBtn">🎵 Bật nhạc cảm xúc</button>
   <audio id="bgm" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4b0d4db279.mp3?filename=romantic-background-112199.mp3" type="audio/mpeg">
   </audio>
 
   <script>
     const roles = [
-      {
-        title: "Cô chủ nhiệm",
-        name: "Võ Thị Thanh Truyền",
-        note: "Người đã âm thầm gieo vào lớp mình sự trưởng thành, kỷ luật, yêu thương và niềm tin để 12A3 có một thanh xuân thật đáng nhớ."
-      },
-      {
-        title: "Lớp trưởng",
-        name: "Huỳnh Thanh Trúc",
-        note: "Một người thủ lĩnh mạnh mẽ, trách nhiệm và giàu tình cảm, luôn là chỗ dựa để lớp mình vững vàng đi qua những ngày cuối cấp."
-      },
-      {
-        title: "Lớp phó học tập",
-        name: "Trần Như Ngọc",
-        note: "Mang trong mình sự chỉn chu, chăm chỉ và tinh thần học tập bền bỉ, góp phần làm nên sự nề nếp và cố gắng của 12A3."
-      },
-      {
-        title: "Bí thư",
-        name: "Lê Thị Tuyết Ngân",
-        note: "Người lan tỏa sức trẻ, sự năng động và tinh thần tập thể, khiến những hoạt động của lớp luôn có màu sắc riêng và nhiều kỷ niệm đẹp."
-      },
-      {
-        title: "Tổ trưởng tổ 1",
-        name: "Lê Thành Thịnh",
-        note: "Vẫn đang kiên trì chinh phục ước mơ còn dang dở. Mong bạn sẽ giữ mãi ngọn lửa bên trong mình, vì hành trình đẹp nhất là hành trình không bỏ cuộc."
-      },
-      {
-        title: "Tổ trưởng tổ 2",
-        name: "Đặng Thị Mỹ Hiếu",
-        note: "Một cô gái dịu dàng nhưng đầy nỗ lực, đại diện cho sự bền bỉ và quyết tâm vươn tới những điều tốt đẹp hơn mỗi ngày."
-      },
-      {
-        title: "Tổ trưởng tổ 3",
-        name: "Đinh Hoàng Khang",
-        note: "Mang trong tim lý tưởng của một người gieo tri thức. Mong bạn sẽ trở thành người thầy thật bản lĩnh, truyền cảm hứng và thắp sáng những tâm hồn trẻ."
-      },
-      {
-        title: "Tổ trưởng tổ 4",
-        name: "Trần Nguyễn Phương Vy",
-        note: "Điềm đạm, trách nhiệm và tinh tế, là một mảnh ghép đẹp của tập thể 12A3, góp phần làm nên sự gắn kết rất riêng của lớp mình."
-      }
+      { title:"Cô chủ nhiệm", name:"Võ Thị Thanh Truyền", note:"Người đã kiên nhẫn dìu dắt cả lớp bằng sự tận tâm, nghiêm khắc và yêu thương. Cô không chỉ dạy kiến thức, mà còn dạy chúng em cách sống tử tế và trưởng thành." },
+      { title:"Lớp trưởng", name:"Huỳnh Thanh Trúc", note:"Một người thủ lĩnh vững vàng, trách nhiệm và âm thầm gánh vác nhiều điều để tập thể luôn có được sự kết nối, nề nếp và yêu thương." },
+      { title:"Lớp phó học tập", name:"Trần Như Ngọc", note:"Đại diện cho sự chăm chỉ, nghiêm túc và tinh thần học tập bền bỉ; là một trong những người góp phần giữ cho 12A3 luôn tiến về phía trước." },
+      { title:"Bí thư", name:"Lê Thị Tuyết Ngân", note:"Mang đến sức trẻ, năng lượng và tinh thần hoạt động sôi nổi, để thanh xuân của lớp không chỉ có bài vở mà còn có thật nhiều sắc màu đáng nhớ." },
+      { title:"Tổ trưởng tổ 1", name:"Lê Thành Thịnh", note:"Vẫn đang chinh phục ước mơ còn dang dở. Mong bạn luôn đủ vững lòng để tiếp tục đi, vì những giấc mơ đẹp thường xứng đáng với một hành trình kiên trì." },
+      { title:"Tổ trưởng tổ 2", name:"Đặng Thị Mỹ Hiếu", note:"Một mảnh ghép bền bỉ và trách nhiệm, luôn khiến người khác cảm nhận được sự tin cậy và ấm áp trong tập thể." },
+      { title:"Tổ trưởng tổ 3", name:"Đinh Hoàng Khang", note:"Mang trong mình lý tưởng gieo tri thức, mong bạn sẽ trở thành người thầy truyền được không chỉ bài học mà còn cả niềm tin và cảm hứng sống đẹp." },
+      { title:"Tổ trưởng tổ 4", name:"Trần Nguyễn Phương Vy", note:"Sự điềm đạm, tinh tế và tinh thần trách nhiệm của bạn đã góp phần tạo nên vẻ đẹp rất riêng cho tập thể lớp mình." }
+    ];
+
+    const memories = [
+      ["📚 Bảng đen và phấn trắng", "Một góc rất quen, nơi từng có bài giảng, lời nhắc nhở và cả những ước mơ đầu đời được viết lên bằng nét chữ của cô."],
+      ["😂 Những tràng cười trong giờ ra chơi", "Những phút ngắn ngủi nhưng đủ làm nên một tuổi trẻ rực rỡ. Có khi chẳng cần chuyện gì lớn lao, chỉ cần có nhau là đã vui rồi."],
+      ["⏰ Áp lực mùa thi", "Những ngày thức khuya, lo lắng, hồi hộp rồi động viên nhau cùng cố gắng. Chính áp lực ấy lại khiến lớp mình thương nhau nhiều hơn."],
+      ["👔 Màu áo đồng phục", "Chiếc áo từng mặc rất bình thường, nhưng sau này lại trở thành thứ chỉ cần nhìn thấy là lòng chùng xuống vì nhớ."],
+      ["🌤 Những buổi sáng đến lớp", "Bắt đầu bằng tiếng trống trường, bằng hàng ghế quen, bằng cảm giác biết hôm nay vẫn còn được ngồi cạnh những người bạn thân thuộc."],
+      ["🌙 Những ngày chuẩn bị chia xa", "Càng gần cuối năm, mọi thứ càng trở nên đặc biệt. Cả những điều nhỏ nhặt cũng đủ khiến người ta thấy nghẹn ngào."],
+    ];
+
+    const bigWishes = [
+      ["Cho cô chủ nhiệm", "Mong cô luôn mạnh khỏe, bình an và hạnh phúc. Mong thật nhiều thế hệ học sinh sau này cũng sẽ được cảm nhận sự tận tâm và yêu thương như chúng em từng có."],
+      ["Cho những bạn đang học đại học", "Chúc các bạn kiên định với lựa chọn của mình, học thật tốt, sống thật đẹp và sớm chạm đến phiên bản trưởng thành mà bản thân từng mơ ước."],
+      ["Cho những bạn còn đang tìm đường", "Mong các bạn đừng vội buồn vì đi chậm hơn người khác. Mỗi người có một nhịp riêng, miễn là vẫn tin vào mình thì tương lai luôn còn những cánh cửa đẹp."],
+      ["Cho tình bạn của 12A3", "Mong dù bao nhiêu năm trôi qua, tình cảm của lớp mình vẫn đủ ấm để khi gặp lại, tất cả vẫn có thể cười với nhau như chưa từng xa cách."],
     ];
 
     const members = [
-      ["Huỳnh Thị Tuyết Băng", "Makeup / Làm đẹp", "Chúc Tuyết Băng luôn rạng rỡ với con đường làm đẹp mình đã chọn, để đôi tay khéo léo và gu thẩm mỹ tinh tế của bạn có thể giúp nhiều người tự tin hơn, xinh đẹp hơn và yêu chính mình hơn mỗi ngày."],
-      ["Nguyễn Quốc Đinh", "Sư phạm Khoa học tự nhiên", "Chúc Quốc Đinh luôn vững vàng trên hành trình sư phạm, học thật giỏi, sống thật tận tâm để sau này không chỉ bốc thuốc chữa bệnh mà còn trao đi sự an tâm và hy vọng cho thật nhiều người."],
-      ["Nguyễn Huỳnh Giao", "Luật kinh tế", "Chúc Huỳnh Giao theo đuổi ngành Luật kinh tế bằng sự bản lĩnh và sắc sảo, để mai này trở thành người hiểu luật, giữ công bằng và tự tin đứng vững giữa những thử thách của cuộc sống."],
-      ["Lê Minh Hiếu", "Kỹ thuật điện", "Chúc Minh Hiếu luôn bền bỉ với ngành Kỹ thuật điện, để đam mê của bạn lớn dần theo từng ngày và tương lai sẽ sáng lên như chính lĩnh vực bạn đang theo đuổi."],
-      ["Đặng Thị Mỹ Hiếu", "Công nghệ sinh học", "Chúc Mỹ Hiếu học tốt ngành Công nghệ sinh học, giữ mãi sự chăm chỉ và niềm tin, để mai này có thể góp phần tạo nên những giá trị hữu ích cho sức khỏe, nông nghiệp và cuộc sống."],
-      ["Đặng Trường An Khang", "Sư phạm Khoa học tự nhiên", "Chúc An Khang đi thật xa trên con đường Sư phạm Khoa học tự nhiên, trở thành người thầy truyền được cả kiến thức lẫn niềm say mê khám phá thế giới cho học trò của mình."],
-      ["Đinh Hoàng Khang", "Sư phạm Ngữ văn", "Chúc Hoàng Khang giữ vững trái tim nhiệt thành với nghề dạy học, để sau này đứng trên bục giảng không chỉ dạy bài mà còn gieo vào học sinh niềm tin, ước mơ và lòng ham hiểu biết."],
-      ["Nguyễn Thành Luân", "Thương mại điện tử", "Chúc Thành Luân thật bản lĩnh và linh hoạt với ngành Thương mại điện tử, nắm bắt cơ hội của thời đại số và tạo nên một tương lai thật năng động, hiện đại và đáng tự hào."],
-      ["Lê Thị Tuyết Ngân", "Tài chính - Marketing", "Chúc Tuyết Ngân luôn tự tin, sáng tạo và tỏa sáng trên hành trình Tài chính - Marketing, để mọi cố gắng hôm nay sẽ trở thành những thành công rực rỡ ngày mai."],
-      ["Trần Như Ngọc", "Sư phạm Tiếng Anh", "Chúc Như Ngọc trên con đường Sư phạm Tiếng Anh sẽ luôn giữ được sự dịu dàng, tri thức và đam mê, để trở thành cô giáo mang ngôn ngữ và niềm cảm hứng đến cho thật nhiều thế hệ học sinh."],
-      ["Trương Hoàng Yến Ngọc", "Ngôn ngữ Trung Quốc", "Chúc Yến Ngọc học tốt ngành Ngôn ngữ Trung Quốc, mở rộng cánh cửa tri thức và văn hóa, để tương lai của bạn luôn có thật nhiều cơ hội đẹp và những hành trình đáng nhớ."],
-      ["Trương Khôi Nguyên", "Kỹ thuật phần mềm", "Chúc Khôi Nguyên luôn bền chí với ngành Kỹ thuật phần mềm, viết nên không chỉ những dòng code chắc chắn mà còn cả một tương lai thật vững vàng bằng năng lực và đam mê của mình."],
-      ["Đào Xuân Nhật", "Kỹ thuật xây dựng", "Chúc Xuân Nhật vững vàng trên con đường Kỹ thuật xây dựng, để sau này những công trình bạn góp phần tạo nên cũng kiên cố như ý chí và nghị lực tuổi trẻ của bạn."],
-      ["Nguyễn Hữu Phát", "Quản lý giáo dục", "Chúc Hữu Phát thành công với ngành Quản lý giáo dục, để mai này có thể góp phần xây dựng những môi trường học tập nhân văn, tiến bộ và đầy cảm hứng cho nhiều thế hệ."],
-      ["Lê Hoàng Quyền", "Dược học", "Chúc Hoàng Quyền luôn nghiêm túc và bền bỉ với ngành Dược học, để sau này tri thức và sự tận tâm của bạn sẽ trở thành chỗ dựa tin cậy cho nhiều người."],
-      ["Trương Hoàng Tâm", "Kinh doanh quốc tế", "Chúc Hoàng Tâm thật tự tin và nhạy bén trên hành trình Kinh doanh quốc tế, để tương lai của bạn rộng mở như chính thế giới mà bạn đang hướng đến."],
-      ["Nguyễn Hoàng Tân", "Thiết kế thời trang", "Chúc Hoàng Tân luôn giữ lửa sáng tạo với ngành Thiết kế thời trang, để cá tính và thẩm mỹ riêng của bạn sẽ được kể bằng những sản phẩm thật đẹp và đầy dấu ấn."],
-      ["Phạm Thị Thanh Thảo", "Kinh doanh quốc tế", "Chúc Thanh Thảo luôn vững vàng, giỏi giang và tự tin trên con đường Kinh doanh quốc tế, để mỗi bước đi của bạn đều gần hơn với phiên bản thành công nhất của chính mình."],
-      ["Phan Hoài Thịnh", "Kỹ thuật điều khiển và tự động hóa", "Chúc Hoài Thịnh bền bỉ với ngành Kỹ thuật điều khiển và tự động hóa, để trí tuệ, sự chính xác và đam mê công nghệ của bạn sẽ đưa bạn chạm đến những thành tựu lớn."],
-      ["Lê Thành Thịnh", "Đang tiếp tục chinh phục ước mơ", "Chúc Thành Thịnh đừng bao giờ nghi ngờ giá trị của bản thân. Có những ước mơ đến muộn hơn một chút, nhưng chỉ cần bạn còn tin và còn bước tiếp, tương lai vẫn luôn chờ bạn ở phía trước."],
-      ["Nguyễn Hòa Thuận", "Ngôn ngữ Anh", "Chúc Hòa Thuận luôn tự tin trên hành trình Ngôn ngữ Anh, để khả năng ngôn ngữ sẽ mở ra cho bạn những chân trời mới, những cơ hội mới và một tương lai thật rộng lớn."],
-      ["Trần Thị Mỹ Thuyên", "Logistics và Quản lý chuỗi cung ứng", "Chúc Mỹ Thuyên học tốt ngành Logistics và Quản lý chuỗi cung ứng, để sự thông minh, nhạy bén và tinh thần trách nhiệm sẽ đưa bạn đến những thành công đáng tự hào."],
-      ["Trần Thị Mỹ Tiên", "Luật kinh tế", "Chúc Mỹ Tiên luôn giữ được sự vững vàng và sắc sảo trên con đường Luật kinh tế, để mai này bạn vừa giỏi chuyên môn vừa sống thật bản lĩnh giữa đời."],
-      ["Lê Tấn Tiến", "Tài chính - Ngân hàng", "Chúc Tấn Tiến thật bản lĩnh với ngành Tài chính - Ngân hàng, luôn tỉnh táo, chắc chắn và đạt được những cột mốc xứng đáng bằng chính năng lực của mình."],
-      ["Thái Thụy Trang", "Thú y", "Chúc Thụy Trang luôn giữ trái tim nhân hậu với ngành Thú y, để tình yêu dành cho động vật và sự tận tâm của bạn sẽ trở thành những điều rất đẹp trong cuộc sống này."],
-      ["Nguyễn Thị Ngọc Trâm", "Kiến trúc", "Chúc Ngọc Trâm thật bay bổng và bền bỉ với ngành Kiến trúc, để những ý tưởng trong trẻo hôm nay sẽ trở thành những không gian đẹp và đầy dấu ấn mai sau."],
-      ["Đỗ Huỳnh Nhã Trân", "Ngân hàng", "Chúc Nhã Trân luôn vững vàng trên con đường ngành Ngân hàng, để sự chăm chỉ và bản lĩnh của bạn sẽ đổi lấy một tương lai ổn định, thành công và thật rực rỡ."],
-      ["Nguyễn Thị Trinh", "Giáo dục thể chất", "Chúc Thị Trinh luôn tràn đầy năng lượng với ngành Giáo dục thể chất, để tinh thần khỏe khoắn và tích cực của bạn sẽ lan tỏa đến thật nhiều người."],
-      ["Huỳnh Thanh Trúc", "Điều dưỡng", "Chúc Thanh Trúc vừa là lớp trưởng tuyệt vời của 12A3, vừa sẽ trở thành người điều dưỡng tận tâm, dịu dàng và vững nghề, mang sự chăm sóc và tử tế đến cho thật nhiều bệnh nhân."],
-      ["Nguyễn Chí Trung", "Công nghệ ô tô", "Chúc Chí Trung luôn kiên trì với ngành Công nghệ ô tô, để mỗi nỗ lực hôm nay sẽ trở thành tay nghề vững vàng và một tương lai thật chắc chắn mai sau."],
-      ["Nguyễn Kiều Vân", "Truyền thông đa phương tiện", "Chúc Kiều Vân giữ mãi sự sáng tạo và cá tính trong ngành Truyền thông đa phương tiện, để mỗi sản phẩm bạn làm ra đều mang màu sắc riêng và chạm được đến cảm xúc của người khác."],
-      ["Trần Nguyễn Phương Vy", "Kế toán", "Chúc Phương Vy thật vững vàng với ngành Kế toán, luôn cẩn trọng, bản lĩnh và thành công trên con đường mình đã chọn, như cách bạn từng âm thầm trách nhiệm với tập thể lớp."],
+      ["Huỳnh Thị Tuyết Băng", "Makeup / Làm đẹp", "Chúc Tuyết Băng luôn tỏa sáng trên con đường làm đẹp, để đôi tay khéo léo và gu thẩm mỹ tinh tế của bạn không chỉ làm nên vẻ ngoài rạng rỡ, mà còn giúp nhiều người thêm tự tin, yêu đời và yêu chính mình."],
+      ["Nguyễn Quốc Đinh", "Sư phạm Khoa học tự nhiên", "Chúc Quốc Đinh học thật vững ngành Dược, giữ mãi sự tận tâm và trách nhiệm, để sau này tri thức của bạn sẽ trở thành liều an tâm cho biết bao người cần được chữa lành."],
+      ["Nguyễn Huỳnh Giao", "Luật kinh tế", "Chúc Huỳnh Giao luôn bản lĩnh, sắc sảo và vững vàng với ngành Luật kinh tế, để mai này bạn đủ tự tin bảo vệ lẽ phải và tạo nên giá trị bằng trí tuệ của mình."],
+      ["Lê Minh Hiếu", "Kỹ thuật điện", "Chúc Minh Hiếu bền bỉ với ngành Kỹ thuật điện, để mỗi cố gắng hôm nay sẽ thắp sáng tương lai bằng chính năng lực và đam mê của bạn."],
+      ["Đặng Thị Mỹ Hiếu", "Công nghệ sinh học", "Chúc Mỹ Hiếu học tốt ngành Công nghệ sinh học, giữ được niềm say mê nghiên cứu và sự chăm chỉ, để mai này đóng góp nên những điều có ích cho cuộc sống."],
+      ["Đặng Trường An Khang", "Sư phạm Khoa học tự nhiên", "Chúc An Khang lớn lên thành một người thầy thật bản lĩnh, truyền được niềm ham hiểu biết và tinh thần khám phá đến cho bao thế hệ học trò."],
+      ["Đinh Hoàng Khang", "Sư phạm Ngữ văn", "Chúc Hoàng Khang luôn giữ trái tim nhiệt thành với nghề giáo, để mai này trên bục giảng, bạn không chỉ truyền kiến thức mà còn truyền cảm hứng và gieo mầm ước mơ."],
+      ["Nguyễn Thành Luân", "Thương mại điện tử", "Chúc Thành Luân nhanh nhạy, bản lĩnh và thành công với ngành Thương mại điện tử, để bạn tự tin bước vào thời đại số với một tương lai thật rộng mở."],
+      ["Lê Thị Tuyết Ngân", "Tài chính - Marketing", "Chúc Tuyết Ngân luôn sáng tạo, tự tin và rực rỡ trên hành trình Tài chính - Marketing, để mọi nỗ lực hôm nay đều nở hoa thành những thành công đẹp đẽ ngày mai."],
+      ["Trần Như Ngọc", "Sư phạm Tiếng Anh", "Chúc Như Ngọc trở thành cô giáo Tiếng Anh dịu dàng, trí tuệ và truyền cảm hứng, mang ngôn ngữ cùng những chân trời mới đến cho học sinh của mình."],
+      ["Trương Hoàng Yến Ngọc", "Ngôn ngữ Trung Quốc", "Chúc Yến Ngọc thật vững vàng với ngành Ngôn ngữ Trung Quốc, để mỗi bước học tập là một bước mở ra thêm cơ hội, văn hóa và những hành trình đẹp phía trước."],
+      ["Trương Khôi Nguyên", "Kỹ thuật phần mềm", "Chúc Khôi Nguyên bền chí với ngành Kỹ thuật phần mềm, viết nên không chỉ những dòng code chắc chắn mà còn viết nên một tương lai đáng tự hào bằng chính tài năng của mình."],
+      ["Đào Xuân Nhật", "Kỹ thuật xây dựng", "Chúc Xuân Nhật kiên cường trên con đường Kỹ thuật xây dựng, để những công trình bạn tạo nên sau này cũng vững chãi như nghị lực tuổi trẻ hôm nay."],
+      ["Nguyễn Hữu Phát", "Quản lý giáo dục", "Chúc Hữu Phát học tốt ngành Quản lý giáo dục, để sau này có thể góp phần tạo nên những môi trường học tập nhân văn, hiện đại và đầy cảm hứng."],
+      ["Lê Hoàng Quyền", "Dược học", "Chúc Hoàng Quyền luôn nghiêm túc và tận tâm với Dược học, để tri thức của bạn một ngày nào đó sẽ giúp người khác an tâm hơn giữa những lúc yếu lòng."],
+      ["Trương Hoàng Tâm", "Kinh doanh quốc tế", "Chúc Hoàng Tâm tự tin, nhạy bén và thật thành công với ngành Kinh doanh quốc tế, để tương lai của bạn rộng mở như chính thế giới bạn đang hướng đến."],
+      ["Nguyễn Hoàng Tân", "Thiết kế thời trang", "Chúc Hoàng Tân luôn giữ lửa sáng tạo với ngành Thiết kế thời trang, để dấu ấn riêng của bạn được kể bằng những thiết kế thật đẹp và đầy cá tính."],
+      ["Phạm Thị Thanh Thảo", "Kinh doanh quốc tế", "Chúc Thanh Thảo luôn vững vàng trên con đường Kinh doanh quốc tế, đủ bản lĩnh để chinh phục những môi trường lớn và đủ dịu dàng để giữ mình thật đẹp giữa đời."],
+      ["Phan Hoài Thịnh", "Kỹ thuật điều khiển và tự động hóa", "Chúc Hoài Thịnh bền bỉ với ngành Kỹ thuật điều khiển và tự động hóa, để trí tuệ, sự chính xác và đam mê công nghệ của bạn đưa bạn đến những thành tựu đáng tự hào."],
+      ["Lê Thành Thịnh", "Đang tiếp tục chinh phục ước mơ", "Chúc Thành Thịnh đừng bao giờ bỏ cuộc với ước mơ còn dang dở. Có những chặng đường không nở hoa quá sớm, nhưng chỉ cần bạn kiên trì, một ngày nào đó mọi cố gắng sẽ được đền đáp xứng đáng."],
+      ["Nguyễn Hòa Thuận", "Ngôn ngữ Anh", "Chúc Hòa Thuận luôn tự tin với ngành Ngôn ngữ Anh, để khả năng ngôn ngữ mở ra cho bạn những cánh cửa mới, những cơ hội mới và một tương lai thật sáng."],
+      ["Trần Thị Mỹ Thuyên", "Logistics và Quản lý chuỗi cung ứng", "Chúc Mỹ Thuyên thành công với ngành Logistics và Quản lý chuỗi cung ứng, để sự thông minh và tinh thần trách nhiệm của bạn đưa bạn đi thật xa."],
+      ["Trần Thị Mỹ Tiên", "Luật kinh tế", "Chúc Mỹ Tú luôn sắc sảo và vững vàng trên con đường Luật kinh tế, để vừa giỏi chuyên môn, vừa sống thật bản lĩnh và đáng tin cậy."],
+      ["Lê Tấn Tiến", "Tài chính - Ngân hàng", "Chúc Tấn Tiến thật bản lĩnh với ngành Tài chính - Ngân hàng, luôn tỉnh táo, chắc chắn và chạm đến những cột mốc xứng đáng bằng chính năng lực của mình."],
+      ["Thái Thuỳ Trang", "Thú y", "Chúc Thụy Trang luôn giữ trái tim nhân hậu với ngành Thú y, để tình yêu dành cho các loài vật của bạn trở thành một điều đẹp đẽ và có ích cho đời."],
+      ["Nguyễn Thị Ngọc Trâm", "Kiến trúc", "Chúc Ngọc Trâm bay bổng mà bền bỉ với ngành Kiến trúc, để những bản vẽ hôm nay sẽ trở thành những không gian đẹp mang dấu ấn riêng của bạn ngày mai."],
+      ["Đỗ Huỳnh Nhã Trân", "Ngân hàng", "Chúc Nhã Trân luôn vững vàng trên con đường ngành Ngân hàng, để sự chăm chỉ và kiên định của bạn đổi lấy một tương lai ổn định, đẹp đẽ và rực rỡ."],
+      ["Nguyễn Thị Trinh", "Giáo dục thể chất", "Chúc Thị Trinh luôn tràn đầy năng lượng với ngành Giáo dục thể chất, để tinh thần tích cực và khỏe khoắn của bạn lan tỏa đến thật nhiều người."],
+      ["Huỳnh Thanh Trúc", "Điều dưỡng", "Chúc Thanh Trúc, người lớp trưởng tuyệt vời của 12A3, sẽ trở thành một điều dưỡng tận tâm, dịu dàng và bản lĩnh, mang sự chăm sóc tử tế đến cho thật nhiều bệnh nhân."],
+      ["Nguyễn Chí Trung", "Công nghệ ô tô", "Chúc Chí Trung kiên trì với ngành Công nghệ ô tô, để mỗi nỗ lực hôm nay trở thành tay nghề vững vàng và một tương lai thật chắc chắn ngày mai."],
+      ["Nguyễn Kiều Vân", "Truyền thông đa phương tiện", "Chúc Kiều Vân luôn giữ được sự sáng tạo và màu sắc riêng trong ngành Truyền thông đa phương tiện, để mỗi sản phẩm của bạn đều chạm được đến cảm xúc người khác."],
+      ["Trần Nguyễn Phương Vy", "Kế toán", "Chúc Phương Vy vững vàng với ngành Kế toán, luôn cẩn trọng, bản lĩnh và thành công, như cách bạn từng âm thầm trách nhiệm với tập thể lớp mình."],
     ];
 
     const roleGrid = document.getElementById('roleGrid');
     roles.forEach(role => {
-      const div = document.createElement('div');
-      div.className = 'role-card';
-      div.innerHTML = `
-        <div class="role-title">${role.title}</div>
-        <div class="role-name">${role.name}</div>
-        <div class="role-note">${role.note}</div>
-      `;
-      roleGrid.appendChild(div);
+      const el = document.createElement('div');
+      el.className = 'role-card';
+      el.innerHTML = `<div class="role-title">${role.title}</div><div class="role-name">${role.name}</div><div class="role-note">${role.note}</div>`;
+      roleGrid.appendChild(el);
+    });
+
+    const memoryGrid = document.getElementById('memoryGrid');
+    memories.forEach(([tag,text]) => {
+      const el = document.createElement('div');
+      el.className = 'memory-card';
+      el.innerHTML = `<div class="memory-tag">${tag}</div><p>${text}</p>`;
+      memoryGrid.appendChild(el);
+    });
+
+    const wishGrid = document.getElementById('wishGrid');
+    bigWishes.forEach(([title,text]) => {
+      const el = document.createElement('div');
+      el.className = 'wish-card';
+      el.innerHTML = `<h3>${title}</h3><p>${text}</p>`;
+      wishGrid.appendChild(el);
     });
 
     const membersGrid = document.getElementById('membersGrid');
-    members.forEach(([name, major, wish]) => {
-      const card = document.createElement('div');
-      card.className = 'member-card';
-      card.innerHTML = `
-        <div class="member-name">${name}</div>
-        <div class="member-major">${major}</div>
-        <div class="member-wish">${wish}</div>
-      `;
-      membersGrid.appendChild(card);
+    members.forEach(([name,major,wish])=>{
+      const el = document.createElement('div');
+      el.className = 'member-card';
+      el.innerHTML = `<div class="member-name">${name}</div><div class="member-major">${major}</div><div class="member-wish">${wish}</div>`;
+      membersGrid.appendChild(el);
     });
 
-    const stars = document.getElementById('stars');
-    for (let i = 0; i < 80; i++) {
-      const s = document.createElement('span');
-      s.className = 'star';
-      s.style.left = Math.random() * 100 + 'vw';
-      s.style.top = Math.random() * 100 + 'vh';
-      s.style.animationDuration = (6 + Math.random() * 8) + 's';
-      s.style.animationDelay = (Math.random() * 8) + 's';
-      stars.appendChild(s);
+    const sky = document.getElementById('sky');
+    for(let i=0;i<90;i++){
+      const s=document.createElement('span');
+      s.className='star';
+      s.style.left=Math.random()*100+'vw';
+      s.style.top=Math.random()*100+'vh';
+      s.style.animationDuration=(8+Math.random()*12)+'s';
+      s.style.animationDelay=(Math.random()*9)+'s';
+      sky.appendChild(s);
     }
 
-    const hearts = document.getElementById('hearts');
-    for (let i = 0; i < 24; i++) {
-      const h = document.createElement('span');
-      h.className = 'heart';
-      h.textContent = '❤';
-      h.style.left = Math.random() * 100 + 'vw';
-      h.style.bottom = (-10 - Math.random() * 40) + 'px';
-      h.style.animationDuration = (10 + Math.random() * 10) + 's';
-      h.style.animationDelay = (Math.random() * 10) + 's';
-      hearts.appendChild(h);
+    const sparkles = document.getElementById('sparkles');
+    for(let i=0;i<26;i++){
+      const sp=document.createElement('span');
+      sp.className='spark';
+      sp.style.left=Math.random()*100+'vw';
+      sp.style.bottom=(-20-Math.random()*60)+'px';
+      sp.style.animationDuration=(10+Math.random()*10)+'s';
+      sp.style.animationDelay=(Math.random()*12)+'s';
+      sparkles.appendChild(sp);
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('show');
-      });
-    }, { threshold: 0.14 });
+    const petals = document.getElementById('petals');
+    for(let i=0;i<24;i++){
+      const p=document.createElement('span');
+      p.className='petal';
+      p.textContent='✿';
+      p.style.left=Math.random()*100+'vw';
+      p.style.animationDuration=(12+Math.random()*10)+'s';
+      p.style.animationDelay=(Math.random()*8)+'s';
+      petals.appendChild(p);
+    }
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('show'); } });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-    const musicBtn = document.getElementById('musicBtn');
-    const bgm = document.getElementById('bgm');
-    let playing = false;
-    musicBtn.addEventListener('click', async () => {
-      try {
-        if (!playing) {
+    const musicBtn=document.getElementById('musicBtn');
+    const bgm=document.getElementById('bgm');
+    let playing=false;
+    musicBtn.addEventListener('click', async ()=>{
+      try{
+        if(!playing){
           await bgm.play();
-          musicBtn.textContent = '💖 Nhạc đang phát';
-          playing = true;
-        } else {
+          musicBtn.textContent='💖 Nhạc đang phát';
+        }else{
           bgm.pause();
-          musicBtn.textContent = '✨ Chạm để thêm cảm xúc';
-          playing = false;
+          musicBtn.textContent='🎵 Bật nhạc cảm xúc';
         }
-      } catch (e) {
-        musicBtn.textContent = '🎵 Trình duyệt chặn tự phát nhạc';
+        playing=!playing;
+      }catch(err){
+        musicBtn.textContent='⚠️ Trình duyệt đang chặn nhạc';
       }
     });
   </script>
